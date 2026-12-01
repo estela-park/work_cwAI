@@ -1,3 +1,7 @@
+# Adapted from TensorFlow Docs site/en/tutorials/keras/classification.ipynb.
+# Copyright 2018 The TensorFlow Authors. Notebook also carries MIT License,
+# Copyright (c) 2017 François Chollet. Apache-2.0 and MIT notices: see THIRD_PARTY_NOTICES.md.
+# Modified: selected model/training/evaluation cells; dataset changed to MNIST.
 import tensorflow as tf
 from matplotlib import pyplot as plt
 

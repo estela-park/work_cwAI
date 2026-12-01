@@ -1,3 +1,6 @@
+# Partly similar to aladdinpersson/Machine-Learning-Collection ML/Pytorch/CNN_architectures/pytorch_resnet.py,
+# MIT License, Copyright (c) 2020 Aladdin Persson. See THIRD_PARTY_NOTICES.md.
+# Local incomplete practice adaptation; similarity does not establish the exact copied version.
 ## Resnet50 for mask/keypoint -RCNN
 
 import torch

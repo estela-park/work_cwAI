@@ -1,3 +1,6 @@
+# Adapted from PyTorch Tutorials beginner_source/data_loading_tutorial.py, BSD-3-Clause.
+# Copyright (c) 2017, Pytorch contributors. Tutorial author: Sasank Chilamkurthy.
+# Modified: excerpted/adapted tutorial for local practice; attribution and license in THIRD_PARTY_NOTICES.md.
 # transforms.Compose[*]
 # * 자리에서 함수를 호출했을 때 이미지에 일련의 작업을 하도록 __call__함수를 구현한다.
 

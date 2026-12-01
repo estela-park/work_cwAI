@@ -1,3 +1,6 @@
+# Copyright (c) Facebook, Inc. and its affiliates. All Rights Reserved.
+# Source: facebookresearch/fvcore fvcore/nn/giou_loss.py, Apache-2.0. See THIRD_PARTY_NOTICES.md.
+# Modified: excerpt; original torch import and function documentation omitted.
 def giou_loss(
     boxes1: torch.Tensor,
     boxes2: torch.Tensor,
