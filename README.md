@@ -30,10 +30,16 @@
 
 ## Active Learning Workflow
 
+![Active Learning Lifecycle: Unlabeled Data Pool에서 Random Sampling과 Oracle Annotation을 거쳐 Labeled Data가 만들어지고, Data Preprocessing, Training, Model Evaluation 후 평가 목표 미달 시 Uncertainty-based Query와 Sampling Budget에 따른 Oracle Annotation으로 다음 회차를 진행하며, 목표 도달 시 Model Deployment, 미라벨 데이터 Inference, Oracle Confirmation을 거쳐 Labeled Data로 반영되는 흐름도](assets/cw_active_learning_lifecycle.svg)
+
+평가 목표에 따라 반복 학습과 자동 라벨링으로 분기하는 Human-in-the-loop Active Learning 흐름(사후 재구성). 학습된 모델 파일은 회차마다 갱신·Reload되어 Uncertainty-based Query에 쓰이고, 목표 도달 후에는 미라벨 데이터 Inference에 쓰입니다. 배포는 목표 도달 후에만 진행하며 매 회차 배포하지 않습니다. [원본 크기로 보기](assets/cw_active_learning_lifecycle.svg?raw=true)
+
 1. Trigger → Unlabeled Data → Random Sampling → Oracle Annotation → Labeled Data.
 2. Data Preprocessing → Training → Model Evaluation (최초 학습 전 Katib Grid Search).
 3. 평가 목표 미달 시 Uncertainty-based Query → Oracle Annotation → 다음 학습 회차, 모델 파일 갱신·Reload.
 4. 평가 목표 도달 시 모델 배포/Auto-Labeling 단계로 전환. Auto-Labeling 요청 → Inference → Oracle Confirmation(사람 검수) → Labeled Data.
+
+Active Learning 전략, HRNet 선정, Objective Function 비교와 Katib Grid Search는 [Model Training & Hyperparameter Optimization](docs/cw_model_training_and_hpo.md)에 정리했습니다.
 
 ## Preserved Historical Prototypes
 
@@ -49,11 +55,19 @@
 
 Argo Workflow 9개와 KFP 컴포넌트 스펙 1개가 남아 있습니다. 각 Workflow는 컨테이너 task 1개로 된 개별 기술 검증용이며 최종 Active Learning 통합 DAG가 아닙니다. 보존 YAML의 KFP SDK 표기는 1.8.10입니다. 최종 회사 시스템의 SDK 버전과 동일하다고 단정하지 않습니다.
 
+실제 회사 프로젝트와 보존 코드의 범위 비교, 디렉터리별 근거와 커밋 기록은 [Historical Prototype Evidence](docs/cw_historical_prototype_evidence.md)에 정리했습니다.
+
 ## Technical Troubleshooting
+
+![Persistent Storage Architecture: Kubernetes 안의 ML 워크로드(Data Preprocessing, Training, Model Evaluation, Inference)가 Volume Mount 관계로 PVC에 연결되고, PVC가 Binding 관계로 Training Data, Labels, Model Files를 보관하는 PV에 연결된 개념도](assets/cw_persistent_storage_architecture.svg)
+
+Active Learning 반복 학습에 필요한 ML 워크로드 간 데이터 공유 및 영속적 저장 환경 개념도. 컨테이너가 종료된 뒤에도 학습 데이터, 라벨, 모델 파일이 남아 다음 회차에서 다시 쓰입니다. 단일 그룹은 논리적 표현이며 실제 PV/PVC 수량, StorageClass, Access Mode, 스토리지 백엔드는 특정하지 않습니다. [원본 크기로 보기](assets/cw_persistent_storage_architecture.svg?raw=true)
 
 PV/PVC 연동 시 컨테이너 실행 오류가 발생해 바인딩 조건, 볼륨 마운트 경로, KFP SDK 연동 방식 및 버전별 기술 사례를 검토했습니다. YAML 설정 변경과 반복 실행으로 회사 ML 실행 환경의 영속 저장소 연동 문제를 해결했습니다.
 
 보존 프로토타입에도 마운트 경로 변경 및 실행 오류 주석이 남아 있지만, 최종 사내 오류의 정확한 원인이나 당시 실행 성공 로그는 확인할 수 없습니다.
+
+검토 영역별 내용과 보존된 초기 PoC 기록은 [Persistent Storage Troubleshooting](docs/cw_persistent_storage_troubleshooting.md)에 정리했습니다.
 
 ## Project Outcome
 
