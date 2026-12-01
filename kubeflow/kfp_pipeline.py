@@ -7,9 +7,9 @@ def pipe_ver0():
     ct = dsl.ContainerOp(name='stand alone', image='stellapark401/kfp:trial1').set_display_name('trial')
     
 if __name__ == '__main__':
-    host = 'http://192.168.1.161:30356/kubeflow'
+    host = 'http://<KFP_HOST>/kubeflow'  # internal address removed (2026); value remains in Git history
     # host = 'http://localhost:3000'
-    namespace = 'stella401'
+    namespace = '<PROFILE_NAMESPACE>'  # profile namespace removed (2026)
     
     pipeline_name = 'first_try'
     pipeline_package_path = './pipeline.yaml'
