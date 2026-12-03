@@ -7,6 +7,14 @@
 **Source status:** Historical Prototype · Final Company Source Not Retained · Runtime Not Revalidated.
 아래 업무 설명은 실제 수행 업무에 대한 사후 정리이며, 현재 저장소의 코드는 최종 회사 시스템 전체가 아닙니다.
 
+<p align="center">
+  <a href="assets/cw_hero_active_learning_lifecycle_v2.mp4"><img src="assets/cw_hero_active_learning_lifecycle_v2.gif" width="800" alt="Active Learning 흐름을 보여주는 개념 애니메이션. 왼쪽 흐름도에서 점이 이동한다. Unlabeled data pool에서 Random sampling과 Oracle annotation을 거쳐 Labeled data가 만들어지고, Preprocess·Train과 Evaluate 뒤 평가 목표 미달이면 Uncertainty query와 Oracle annotation으로 다음 회차를 돌고, 목표 도달이면 Deploy, Auto-label inference, Oracle confirmation을 거쳐 Labeled data로 돌아간다. 가운데 Trained model은 회차마다 파일이 갱신·Reload되어 Uncertainty query와 Auto-label inference에 쓰이는 것으로 점선으로 연결되어 있고, Auto-label inference는 미라벨 데이터를 입력으로 받는다. 오른쪽 패널은 Sample & annotate, Train & evaluate, Query the next round, Auto-label 네 단계 중 현재 단계를 강조한다."></a>
+</p>
+
+*재직 당시 구현한 Active Learning 워크플로우를 2026년에 재구성한 설명용 애니메이션입니다. 실제 실행 화면이나 측정 결과가 아니며, 반복 횟수와 진행 속도는 설명을 위한 예시입니다.*
+
+[MP4로 보기](assets/cw_hero_active_learning_lifecycle_v2.mp4) · [Active Learning 상세 흐름도](#active-learning-workflow)
+
 ## Featured Engineering Work
 
 | 기술 과제 | 개인 기여 및 기술적 판단 |
